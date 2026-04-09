@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giang's Website</title>
+  <title>Wendy's Build Things</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -30,12 +30,100 @@
     <h1>Hi, I'm Wendy</h1>
     <p>
       I'm a final year student studying Bachelor of Computing Science (Honours) at University of Technology Sydney.
-      I often enjoy working on research projects that I found exciting, especially in computational biology and reinforcement learning.
+      I enjoy working on research problems that I found exciting, especially in computational biology and reinforcement learning.
     </p>
     <h2>What I have been working on so far</h2>
     <h3>Pretraing for Molecular representation learning for drug discovery process</h3>
-    <p>This is my current research for Honours thesis. I use PAWS (from META FAIR), which is a SOTA semi-supervised pretraining method for images, for this project. By using a semi-supervised approach, we can leverage both valuable labelled molecule dataset and large unlabelled datsets.
-      Though, one drawback of PAWS is the fact that it uses mini-batching each
+    <p>
+      This is the main direction of my Honours thesis at the moment. I’m exploring how to adapt PAWS, a state-of-the-art 
+      semi-supervised pretraining method from Meta FAIR that was originally developed for images, to molecular representation learning.
+    </p>
+    <br>
+    <p> 
+      In molecular machine learning, labelled datasets are valuable but usually quite limited, while unlabelled molecular data is much 
+      easier to get at scale. A semi-supervised approach lets me use both: the labelled data provides meaningful task guidance, 
+      while the unlabelled data helps the model learn broader chemical structure and patterns.
+    </p>
+    <br>
+    <p>
+      One limitation of standard PAWS is that it relies on mini-batch support sets, so the labelled guidance is tied to whatever 
+      examples happen to be sampled in that forward pass. For molecules, that feels restrictive, because chemically meaningful 
+      supervision is often much more structured than a random batch. To improve this, I’m exploring the use of optimal transport to 
+      track how the representation space shifts as the encoder updates. The goal is to update the support information in a smoother 
+      and more global way, so the model can make better use of labelled molecular examples without having to fully rebuild that 
+      support set every step.
+    </p> 
+    <h3>RETRO-GRPO</h3>
+    <p>
+      Another project I’ve been working on is RETRO-GRPO, which is an idea around improving exploration in reinforcement learning 
+      for language models.
+    </p>
+    <br>
+    <p>
+      RL training often becomes too focused on the highest-reward path too early. Once the model finds one strategy that works, 
+      it can keep exploiting that path and stop exploring other potentially better ones. 
+      That makes learning narrower than it could be.
+    </p>
+    <br>
+    <p>
+      RETRO-GRPO tries to address that by introducing a kind of failure memory. Instead of only reinforcing successful rollouts, 
+      the idea is to also keep track of how previous attempts failed, compress that into a short summary, and feed it back into future 
+      rollouts for the same prompt. So rather than telling the model exactly what to do, it gets a reminder of what kinds of approaches 
+      have already been tried and didn’t work.
+    </p>
+    <h3>Reinforcement Learning Research for Stable Three-Body Solutions</h3>
+    <p>
+      One project I really enjoyed was applying reinforcement learning to the three-body problem. The problem is simple: given three 
+      objects with mass, output the initial positions and velocities to achieve the most stable systems.
+    </p>
+    <br>
+    <p>
+      To make that work, I built a simulation pipeline around a C++ physics engine, plus Python ML pipelines for running RL experiments, 
+      visualising trajectories, and evaluating stability. A big part of the project was designing rewards that reflected the kind 
+      of behaviour I actually cared about, like compact motion, avoiding close collisions, and keeping the system numerically 
+      well-behaved.
+    </p>
+    <h3>PiedPiper</h3>
+    <p>This was a really fun project we built during the Foundershack hackathon. We trained models to remove unnecessary tokens from 
+      both text and video, with the goal of reducing inference cost without hurting downstream performance.
+    </p>
+    <br>
+    <p>
+      We explored several approaches. For video, we tried both a training-free pipeline using CLIP and scene segmentation, as well as 
+      an RL-based compression method for pruning video input tokens. For text, we distilled a BERT-based token filter from LLMLingua-2 
+      for a lower-latency compression.
+    </p>
+    <br>
+    <p>
+      We managed to cut down 20% of the tokens without hurting the downstream performance. We did two hackathon at the same time, and we
+      managed to win this one~
+    </p>
+    <h3>Apart Reseach AI Control Hackathon</h3>
+    <p>
+      This was the other hackathon we worked on at the same time as Foundershack. In this project, we built a small experimental 
+      framework for detecting and correcting misaligned behaviour at runtime in language models.
+    </p>
+    <br>
+    <p>
+      We used linear probes to monitor behaviours like scheming, shortcuts, and dishonesty, and explored whether lightweight runtime 
+      control for LLMs could actually be practical. It was still very early-stage and exploratory, but it gave us a chance to test 
+      the idea and think about where it could go next.
+    </p>
+    <h3>Universal</h3>
+    <p>
+      This was a voice-first browser agent we built during my first overnight hackathon. The idea was simple: the agent first watches 
+      you perform a task, asks a few clarifying questions, and then tries to repeat the task itself using voice commands. 
+      It launches its own browser and carries out the workflow you demonstrated.
+    </p>
+    <p>
+      The hardest part was figuring out how to let the agent reliably control the browser. We initially tried building our own approach, 
+      but eventually switched to Stagehand, which made the browser interaction much more workable. Slept on cold hard chairs at UNSW(hosting venue) for this
+      project.
+    </p>
+    <h3>Agentic AI Projects</h3>
+    <p>I’ve also built several agentic AI projects, including a daily GitHub journaling agent and a codebase security analyser. 
+      These projects gave me much more hands-on experience building AI agents with LangGraph, and helped me become more familiar 
+      with agent orchestration, workflow design, and practical LLM system development. 
     </p>
   </main>
 </body>
